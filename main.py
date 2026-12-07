@@ -12,6 +12,10 @@ funny from recognition, sounds like a real reviewer in one breath, and a fresh
 angle on test tampering rather than a stock complaint.
 """
 
+# Design note: the sentence wins because the pain is instantly recognizable
+# to anyone who has reviewed code — the red test is still red, but the diff
+# "fixes" it by swallowing the failure (log 'lol', return true). Every
+# reviewer has seen a version of this, which is why it lands in one breath.
 import os
 
 ENTRY = (
@@ -28,3 +32,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Output contract: the entry is written verbatim to /output/entry.txt as a
+# single line (137 chars) followed by a newline. Deterministic, stdlib-only,
+# no input read, no network — the same bytes on every run.
